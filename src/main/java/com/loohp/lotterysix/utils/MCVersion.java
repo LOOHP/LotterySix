@@ -28,6 +28,8 @@ import java.util.regex.Pattern;
 
 public enum MCVersion {
 
+    V26_4_1("26.4.1", 44),
+    V26_4("26.4", 43),
     V26_3("26.3", 42),
     V26_2("26.2", 41),
     V26_1_2("26.1.2", 40),
@@ -86,7 +88,7 @@ public enum MCVersion {
     }
 
     public static MCVersion fromVersion(String bukkitVersion) {
-        Pattern versionPattern = Pattern.compile("(?i)\\(MC:? ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\\)");
+        Pattern versionPattern = Pattern.compile("(?i)\\(MC:? ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)(?:\\s+[^)]*)?\\)");
         Matcher matcher = versionPattern.matcher(bukkitVersion);
         if (matcher.find()) {
             String minecraftVersion = matcher.group(1);
